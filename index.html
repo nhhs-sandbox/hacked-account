@@ -453,7 +453,7 @@ let CAST = {
   wm:{name:"Wei Ming", role:"Classmate", shirt:"#3DBE7A", hair:"#3A2A20", style:"spiky"},
   pr:{name:"Chelsea", role:"Classmate", shirt:"#F5B731", hair:"#2A1A14", style:"long"},
   lim:{name:"Mr Lim", role:"Maths teacher", shirt:"#5C7BD9", hair:"#9AA0AA", style:"short", glasses:true},
-  kai:{name:"Kai", role:"Tech Champion (you)", shirt:"#1FA8A0", hair:"#2B2230", style:"cap"},
+  kai:{name:"Kai", role:"Digital Defender (you)", shirt:"#1FA8A0", hair:"#2B2230", style:"cap"},
   tan:{name:"Mr Tan", role:"ICT Manager, WizHub", shirt:"#2E3F73", hair:"#2B2230", style:"short", glasses:true},
   gp:{name:"gamer_pro88", role:"Online “friend”", style:"hood"},
   unk:{name:"Unknown number", role:"Says it's Wei Ming", style:"hood"}
@@ -539,7 +539,7 @@ const CHIBI = {
 };
 let clipN = 0;
 function person(id, mood){
-  if(id==="kai") return `<img class="person mascot" src="${P().img}" alt="${esc(P().name)}, Tech Champion">`;
+  if(id==="kai") return `<img class="person mascot" src="${P().img}" alt="${esc(P().name)}, Digital Defender">`;
   if(CHIBI[id]) return chibi(CHIBI[id], mood);
   const c = CAST[id]; const cid = "pc" + (++clipN);
   if(c.style==="hood"){
@@ -878,7 +878,7 @@ function vIntro(){
 function nameParts(){ const i = S.name.indexOf(" "); return i < 0 ? {cls:S.name, full:""} : {cls:S.name.slice(0,i), full:S.name.slice(i+1)}; }
 function vSignin(err){
   return `${topBar()}
-  ${stage({who:"kai", text:`Before we start, sign in with your own name the way you would for an online lesson: <b>[Class] [Name]</b>. You'll be playing as ${P().name}, Tech Champion. The clock starts at <b>7:40 am</b> when you open the case file. You have <b>20 minutes</b> before the reset!`})}
+  ${stage({who:"kai", text:`Before we start, sign in with your own name the way you would for an online lesson: <b>[Class] [Name]</b>. You'll be playing as ${P().name}, Digital Defender. The clock starts at <b>7:40 am</b> when you open the case file. You have <b>20 minutes</b> before the reset!`})}
   <form class="card" id="signin" novalidate>
     <div class="field-row">
       <div class="field"><label for="dclass">Class</label>
@@ -1168,7 +1168,7 @@ function vEnd(){
     <dl>
       <dt>Student</dt><dd>${esc(S.name)}</dd>
       <dt>Case</dt><dd>Case 2 · The Hacked Account</dd>
-      <dt>Played as</dt><dd>${P().name} ${P().cn}, Tech Champion</dd>
+      <dt>Played as</dt><dd>${P().name} ${P().cn}, Digital Defender</dd>
       <dt>Rank</dt><dd>${rank(S.score)}</dd>
       <dt>Score</dt><dd>${S.score} / ${TOTAL} correct on first try</dd>
       <dt>Solved at</dt><dd>${S.startAt ? storyTime(msLeft()) + " am, with " + mmss(msLeft()) + " to spare" : "-"}</dd>
@@ -1190,13 +1190,13 @@ const PERSONAS = {
 const P = () => PERSONAS[S.persona] || PERSONAS.boy;
 const BASE = JSON.stringify({CAST, VERDICTS, SCENES, DEDUCE, VERDICT, INTRO, BOARD_LINES});
 function applyPersona(){
-  const p = P(); // the player is the Tech Champion "Kai", shown as the chosen mascot
+  const p = P(); // the player is the Digital Defender "Kai", shown as the chosen mascot
   ({CAST, VERDICTS, SCENES, DEDUCE, VERDICT, INTRO, BOARD_LINES} = JSON.parse(BASE.split("Kai").join(p.name)));
 }
 function vPersona(){
   return `${topBar()}
   <div class="hero"><span class="tag">Case file #104 · Nan Hua High School · WizHub <em>Confidential</em></span><span class="mono ep">An Ah Pad mystery · Case 2</span><h1>The Case of the <span>Hacked Account</span></h1><p class="muted">Find out how a hacker got into Mark's school account, then build a passphrase nobody can guess. About 20 minutes.</p></div>
-  <section><h2>Choose your character</h2><p class="muted">You're a <b>Tech Champion</b> on duty at WizHub again. Someone has broken into Mark's account, and Ah Pad saw everything.</p>
+  <section><h2>Choose your character</h2><p class="muted">You're a <b>Digital Defender</b> on duty at WizHub again. Someone has broken into Mark's account, and Ah Pad saw everything.</p>
   <div class="personas">${["boy","girl"].map(k=>{ const p = PERSONAS[k]; return `<button class="persona ${S.persona===k?"sel":""}" data-act="pickPersona" data-k="${k}" aria-pressed="${S.persona===k}">
       <img src="${p.img}" alt="${p.name}, Nan Hua High School mascot">
       <span class="pname">${p.name} <span lang="zh">${p.cn}</span></span>
